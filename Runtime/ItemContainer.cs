@@ -158,9 +158,12 @@ namespace ITKamianets.Engine.Inventory
 			Changed?.Invoke();
 		}
 
+		/// <summary>Why the last <see cref="Load"/> left the container empty (data from a newer schema), or null when it loaded.</summary>
+		public string LoadProblem { get; private set; }
+
 		public InventoryData ToData()
 		{
-			return new InventoryData { slots = SlotCount, stackLimit = StackLimit, items = Items() };
+			return new InventoryData { schemaVersion = InventoryData.CurrentSchemaVersion, slots = SlotCount, stackLimit = StackLimit, items = Items() };
 		}
 
 		/// <summary>
@@ -169,10 +172,18 @@ namespace ITKamianets.Engine.Inventory
 		/// </summary>
 		public void Load(InventoryData data)
 		{
+			LoadProblem = null;
 			for (var i = 0; i < SlotCount; i++)
 			{
 				_ids[i] = null;
 				_quantities[i] = 0;
+			}
+			// A newer schema may mean something else by its fields: keep the container empty rather than guess.
+			if (data != null && data.schemaVersion > InventoryData.CurrentSchemaVersion)
+			{
+				LoadProblem = $"saved with schema {data.schemaVersion}, newer than {InventoryData.CurrentSchemaVersion}";
+				Changed?.Invoke();
+				return;
 			}
 			if (data?.items != null)
 			{
@@ -186,9 +197,10 @@ namespace ITKamianets.Engine.Inventory
 			Changed?.Invoke();
 		}
 
-		/// <summary>A container of the size the data says, filled from it.</summary>
+		/// <summary>A container of the size the data says, filled from it. Null when there is no data.</summary>
 		public static ItemContainer FromData(InventoryData data)
 		{
+			if (data == null) return null;
 			var container = new ItemContainer(Math.Max(1, data.slots), Math.Max(1, data.stackLimit));
 			container.Load(data);
 			return container;

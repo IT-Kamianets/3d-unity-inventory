@@ -26,7 +26,10 @@ namespace ITKamianets.Engine.Inventory
 	[Serializable]
 	public sealed class InventoryData
 	{
-		public int schemaVersion = 1;
+		/// <summary>The 3d-inventory-schema version this code reads and writes.</summary>
+		public const int CurrentSchemaVersion = 1;
+
+		public int schemaVersion = CurrentSchemaVersion;
 		public int slots;
 		public int stackLimit;
 		public List<ItemEntry> items = new List<ItemEntry>();
