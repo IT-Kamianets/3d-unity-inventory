@@ -2,6 +2,26 @@
 
 Item containers for Unity games on the IT Kamianets 3D Engine: stackable items by id, slot and stack limits, and moving items between containers.
 
+## Install
+
+In Unity open Window > Package Manager > + > Add package from git URL and enter the URL with the version tag:
+
+```text
+https://github.com/IT-Kamianets/3d-unity-inventory.git#v<version>
+```
+
+or add it to `Packages/manifest.json` of the game (pin a tag, never a branch):
+
+```json
+{
+  "dependencies": {
+    "com.itkamianets.3d-unity-inventory": "https://github.com/IT-Kamianets/3d-unity-inventory.git#v0.2.0"
+  }
+}
+```
+
+The versions are the tags `v0.2.0`, `v0.3.0` and so on, listed on the [releases page](https://github.com/IT-Kamianets/3d-unity-inventory/releases) with their changelog. Unity needs 6000.6 or newer.
+
 ### Logic
 
 An `ItemContainer` has a fixed number of slots; each slot holds one kind of item up to the stack limit. It does not know what an item is: ids are the game's own strings (`wood`, `iron-sword`), so one container type serves a backpack, a warehouse and a loot chest.
