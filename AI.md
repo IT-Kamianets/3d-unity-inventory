@@ -4,7 +4,7 @@
 up to a stack limit, with add, remove and move between containers, and conversion to and from the portable
 data of `3d-inventory-schema`. It does not know what an item is: ids are the game's own strings (`wood`,
 `iron-sword`). Namespace `ITKamianets.Engine.Inventory`, assembly `ITKamianets.Engine.Inventory` (Runtime, no
-references, no UnityEngine API used) and `Tests/Editor` (EditMode tests). No dependencies. Unity 6000.6.
+references, no UnityEngine API used) and `Tests/Editor` (EditMode tests). No dependencies. Unity 6000.7.
 Version in `package.json`.
 
 ## Public API by file
@@ -43,7 +43,7 @@ Version in `package.json`.
 
 CI does not run Unity (no license): C# is not compiled and `Tests/` do not run there. CI checks the changeset,
 `package.json`, the `.meta` pairs and the release step. Compile and run the Test Runner (EditMode) in Unity
-6000.6 before opening a pull request and say so in it.
+6000.7 before opening a pull request and say so in it.
 
 ## Releasing
 
